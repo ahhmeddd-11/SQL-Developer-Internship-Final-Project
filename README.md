@@ -30,7 +30,7 @@ Views, triggers, and reports are implemented to automate processes and provide a
 | `sample_data_library_mysql.sql` | Inserts sample data (Books, Authors, Members, Loans) |
 | `views_triggers_queries_library_mysql.sql` | Contains Views, Triggers & Reporting Queries |
 | `Library_Management_System_Report_MySQL.pdf` | Final 1–2 page project report |
-| `library_erd.dbdiagram.txt` | Import into dbdiagram.io to view ER Diagram |
+| `sql-entity` | PDF file for EER Diagram |
 
 ## 🗂 Database Schema (Tables)
 
@@ -64,10 +64,3 @@ Views, triggers, and reports are implemented to automate processes and provide a
 | **Member Borrowing Patterns** | Shows which members borrow frequently |
 | **Category-wise Circulation** | Identifies popular subject areas |
 
-## ▶️ How to Run (MySQL Workbench)
-
-1. Open MySQL Workbench
-2. Create/select a database:
-   ```sql
-   CREATE DATABASE library_db;
-   USE library_db;
