@@ -1,53 +1,73 @@
-# 📊 Personal Project - YouTube Trending Video Analytics (IN)
+# 📚 Library Management System – SQL Project
 
 ## 📌 Overview
 
-This project analyzes **YouTube trending videos in India** to understand viewership patterns, category performance, and user engagement behavior. Using **Power BI**, the data is transformed into an interactive and insightful dashboard that highlights key trends and supports data-driven storytelling.
-
-## 📁 Dataset & Dashboard
-
-| Resource | Link |
-|---------|------|
-| Dataset (CSV) | https://drive.google.com/file/d/17giV9bhRLErXP402Pf3Yxj1F-_CxTeNk/view?usp=sharing |
-| Power BI Dashboard (.pbix) | https://drive.google.com/file/d/1AgMVrMy6O4zA2EQ-9t8KS_2L814alLLU/view?usp=sharing |
+This project involves building a **Library Management Database System** using **MySQL Workbench**.  
+The system helps manage **Books, Authors, Members, and Borrowed Books (Loans)**, while also tracking **due dates**, **returns**, and **overdue notifications**.  
+Views, triggers, and reports are implemented to automate processes and provide actionable insights.
 
 ## 🛠 Tools Used
 
-- **Power BI** for data visualization and dashboard creation  
-- **Python (pandas)** for data cleaning and preprocessing  
+- **MySQL Workbench** (Database Design & SQL Execution)
+- **MySQL Server 8.x**
+- **dbdiagram.io** (for ER Diagram)
+- **SQL Triggers & Views** for automation and reporting
 
-## 🎯 Project Objectives
+## 🎯 Objectives
 
-- Examine **trending behavior** of YouTube videos in India  
-- Analyze **engagement metrics** such as views, likes, dislikes, and comments  
-- Compare **performance of different content categories**  
-- Calculate **average trending duration** per video  
-- Build a **fully interactive dashboard** to explore insights dynamically  
+- Design a **normalized** relational schema for library operations
+- Implement **many-to-many** relationship between Books & Authors
+- Track **borrowed books** and **due dates**
+- Automatically update **available copies** on borrow and return
+- Identify **overdue books** and generate **notifications**
+- Create **views** to support reporting and analytics
 
 ## 📦 Deliverables
 
-- ✅ **Power BI Dashboard** (with filters, visuals & KPIs)  
-- ✅ **Final Storytelling Report** (PDF)  
-- ✅ **Clean & Processed Dataset** (`all_trending_videos.csv`)  
+| File | Description |
+|------|-------------|
+| `schema_library_mysql.sql` | Creates all tables + constraints |
+| `sample_data_library_mysql.sql` | Inserts sample data (Books, Authors, Members, Loans) |
+| `views_triggers_queries_library_mysql.sql` | Contains Views, Triggers & Reporting Queries |
+| `Library_Management_System_Report_MySQL.pdf` | Final 1–2 page project report |
+| `library_erd.dbdiagram.txt` | Import into dbdiagram.io to view ER Diagram |
 
-## 📈 Key Dashboard Features
+## 🗂 Database Schema (Tables)
 
-- **KPI Cards:** Total Views, Total Likes, Total Comments  
-- **Bar Chart:** Average Views by Video Category  
-- **Line Chart:** Views Trend over Time  
-- **Top Trending Videos Table:** Sorted by engagement  
-- **Interactive Filters:** Category, Channel Title, Trend Date  
+- **authors**
+- **categories**
+- **books**
+- **book_authors** (Bridge Table for Many-to-Many)
+- **members**
+- **loans**
+- **due_notifications**
+- **calendar_days** (Helper table for trend reports)
 
-## 🔍 Insights Discovered
+## 🧠 Key Features
 
-- Some categories like **Entertainment** and **Music** dominate trending lists  
-- Engagement is influenced by **publishing schedule**, **category**, and **channel influence**  
-- A few videos trend longer due to **high initial viewer retention** and **viral sharing behavior**
+- ✅ **Auto Due-Date Assignment** → 14 days by default  
+- ✅ **Stock Management** → available_copies increases/decreases automatically  
+- ✅ **Overdue Detection** → status switches to `OVERDUE` when due date passes  
+- ✅ **Automated Notifications** → overdue loans recorded in `due_notifications`  
+- ✅ **Pre-built Analytical Views**:
+  - `v_overdue_loans` – List of overdue books
+  - `v_top_books` – Most borrowed books
+  - `v_member_current_borrows` – Active borrowed count per member
+  - `v_daily_loan_trend` – Borrow activity trend over 30 days
 
-## 👤 Author
+## 📈 Key Reports
 
-**Syed Ahmed Ali**  
-📧 _You can add contact details if needed_
+| Report | Insight |
+|--------|---------|
+| **Top Borrowed Books** | Identifies most in-demand books |
+| **Overdue Books Report** | Helps the librarian take action |
+| **Member Borrowing Patterns** | Shows which members borrow frequently |
+| **Category-wise Circulation** | Identifies popular subject areas |
 
----
+## ▶️ How to Run (MySQL Workbench)
 
+1. Open MySQL Workbench
+2. Create/select a database:
+   ```sql
+   CREATE DATABASE library_db;
+   USE library_db;
